@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import { SpotifyArtist } from '@/lib/spotify';
 
 export default function ArtistCard({ artist, rank }: { artist: SpotifyArtist; rank: number }) {
@@ -14,7 +13,8 @@ export default function ArtistCard({ artist, rank }: { artist: SpotifyArtist; ra
     >
       <span className="w-6 shrink-0 text-center text-lg font-bold text-neutral-500">{rank}</span>
       {image && (
-        <Image
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
           src={image}
           alt={artist.name}
           width={56}
