@@ -1,7 +1,7 @@
 import { SpotifyTrack } from '@/lib/spotify';
 
 export default function TrackCard({ track, rank }: { track: SpotifyTrack; rank: number }) {
-  const image = track.album.images[0]?.url;
+  const image = track.album.images?.[0]?.url;
   const artistNames = track.artists.map((a) => a.name).join(', ');
 
   return (

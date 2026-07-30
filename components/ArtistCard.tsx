@@ -1,8 +1,8 @@
 import { SpotifyArtist } from '@/lib/spotify';
 
 export default function ArtistCard({ artist, rank }: { artist: SpotifyArtist; rank: number }) {
-  const image = artist.images[0]?.url;
-  const genres = artist.genres.slice(0, 2).join(', ');
+  const image = artist.images?.[0]?.url;
+  const genres = (artist.genres ?? []).slice(0, 2).join(', ');
 
   return (
     <a

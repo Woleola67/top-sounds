@@ -17,10 +17,35 @@ export default async function DashboardPage() {
     redirect('/api/auth/refresh?next=/dashboard');
   }
 
-  const [tracks, artists] = await Promise.all([
-    fetchTopTracks(session.accessToken, 'medium_term'),
-    fetchTopArtists(session.accessToken, 'medium_term'),
-  ]);
+  try {
+    const [tracks, artists] = await Promise.all([
+      fetchTopTracks(session.accessToken, 'medium_term'),
+      fetchTopArtists(session.accessToken, 'medium_term'),
+    ]);
 
-  return <DashboardClient initialTracks={tracks} initialArtists={artists} />;
+    return <DashboardClient initialTracks={tracks} initialArtists={artists} />;
+  } catch (err) {
+    const message = err instanceof Error ? err.message : 'Unknown error';
+    const isDevModeRestriction = message.includes('403');
+
+    return (
+      <main className="flex min-h-screen flex-col items-center justify-center gap-4 px-4 text-center">
+        <h1 className="text-2xl font-bold">Couldn&apos;t load your Spotify data</h1>
+        {isDevModeRestriction ? (
+          <p className="max-w-md text-neutral-400">
+            Spotify rejected the request for this account. If this app is still in Development
+            Mode on the Spotify dashboard, the logged-in account needs to be added under
+            Settings &rarr; User Management before it can use the API.
+          </p>
+        ) : (
+          <p className="max-w-md text-neutral-400">
+            Something went wrong talking to Spotify. Please try again in a moment.
+          </p>
+        )}
+        <a href="/" className="text-sm text-neutral-500 underline hover:text-white">
+          Back home
+        </a>
+      </main>
+    );
+  }
 }
