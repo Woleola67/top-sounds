@@ -7,6 +7,7 @@ const ERROR_MESSAGES: Record<string, string> = {
   access_denied: 'You declined to authorize Spotify access.',
   invalid_state: 'Login could not be verified. Please try again.',
   token_exchange_failed: 'Something went wrong talking to Spotify. Please try again.',
+  session_expired: 'Your session expired. Please log in again.',
 };
 
 export default async function HomePage({
